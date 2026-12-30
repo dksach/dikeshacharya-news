@@ -1,0 +1,18 @@
+---
+import { categories, site } from "../lib";
+const currentPath = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="topline wrap">
+    <a class="wordmark" href="/" aria-label="Dikesh Acharya home"><span class="mark">DA</span><span>DIKESH <b>ACHARYA</b></span></a>
+    <div class="top-note">INDEPENDENT PERSPECTIVES · DAILY</div>
+    <a class="header-link" href="/about/">ABOUT <span>↗</span></a>
+  </div>
+  <nav class="nav-bar">
+    <div class="wrap nav-inner">
+      <a class:list={["nav-home", { active: currentPath === "/" }]} href="/">HOME</a>
+      {categories.map((category) => <a class:list={["nav-item", { active: currentPath.startsWith(`/category/${category.slug}`) }]} href={`/category/${category.slug}/`}>{category.name.toUpperCase()}</a>)}
+      <a class="nav-search" href="/search/" aria-label="Search">⌕</a>
+    </div>
+  </nav>
+</header>

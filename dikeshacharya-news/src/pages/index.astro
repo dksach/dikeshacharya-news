@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import ArticleCard from "../components/ArticleCard.astro";
+import { categories, formatDate } from "../lib";
+const all = (await getCollection("articles", ({ data }) => !data.draft)).sort((a,b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+const featured = all.find(a => a.data.featured) || all[0];
+const rest = all.filter(a => a.id !== featured?.id);
+const latest = rest.slice(0,6);
+---
+<BaseLayout title="Dikesh Acharya — Stories shaping what's next" description="Trending stories, technology, business and culture — explained with context.">
+  <Header />
+  <main>
+    <section class="hero wrap">
+      <div class="hero-kicker"><span class="live-dot"></span> THE DAILY EDIT <span class="kicker-line"></span> {new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}</div>
+      <div class="hero-heading"><h1>Stories shaping<br/><em>what’s next.</em></h1><p>From the ideas changing our world to the stories everyone’s talking about. Get the signal, not just the noise.</p></div>
+      {featured && <a class="lead-story" href={`/articles/${featured.id}/`}>
+        <div class="lead-image">{featured.data.image ? <img src={featured.data.image} alt={featured.data.imageAlt || featured.data.title}/> : <div class="image-placeholder lead-placeholder"><span>THE BIG STORY</span></div>}<span class="lead-label">EDITOR’S PICK</span></div>
+        <div class="lead-copy"><div class="eyebrow">{featured.data.category} <span>·</span> {formatDate(featured.data.publishedAt)}</div><h2>{featured.data.title}</h2><p>{featured.data.description}</p><span class="read-link">EXPLORE THE STORY <span>↗</span></span></div>
+      </a>}
+    </section>
+    <section class="category-strip"><div class="wrap category-inner"><span class="strip-label">EXPLORE TOPICS</span>{categories.map(c => <a href={`/category/${c.slug}/`}>{c.name}<span>↗</span></a>)}</div></section>
+    <section class="wrap latest-section">
+      <div class="section-heading"><div><span class="section-kicker">FRESH PERSPECTIVES</span><h2>Latest stories<span class="accent-dot">.</span></h2></div><a class="view-all" href="/search/">EXPLORE ARCHIVE ↗</a></div>
+      {latest.length ? <div class="story-grid">{latest.map(article => <ArticleCard article={article}/>)}</div> : <div class="empty-state"><h3>Your next story starts here.</h3><p>Add a Markdown article to <code>src/content/articles/</code> and it will appear here automatically.</p></div>}
+    </section>
+    <section class="newsletter-band"><div class="wrap newsletter-inner"><div><span class="section-kicker">A BETTER WAY TO KEEP UP</span><h2>Stay curious.<br/><em>Stay informed.</em></h2></div><p>Thoughtful stories and useful reads, selected for curious minds. A newsletter signup can be connected when you choose an email provider.</p><a href="/contact/" class="button-light">GET IN TOUCH ↗</a></div></section>
+    <section class="wrap topics-section"><div class="section-heading"><div><span class="section-kicker">GO DEEPER</span><h2>Explore by interest<span class="accent-dot">.</span></h2></div></div><div class="topic-grid">{categories.map((c,i)=><a href={`/category/${c.slug}/`} class="topic-tile"><span class="topic-number">0{i+1}</span><h3>{c.name}</h3><p>{c.description}</p><span class="topic-arrow">↗</span></a>)}</div></section>
+  </main>
+  <Footer />
+</BaseLayout>

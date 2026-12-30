@@ -1,0 +1,19 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import { categories } from "../../lib";
+export function getStaticPaths() { return categories.map(category => ({ params: { category: category.slug }, props: { category } })); }
+const { category } = Astro.props;
+const articles = (await getCollection("articles", ({data}) => !data.draft && data.category.toLowerCase() === category.name.toLowerCase())).sort((a,b)=>b.data.publishedAt.valueOf()-a.data.publishedAt.valueOf());
+---
+<BaseLayout title={`${category.name} — Dikesh Acharya`} description={category.description}>
+  <Header />
+  <main class="wrap category-page">
+    <div class="category-hero"><span class="section-kicker">TOPIC / {category.name.toUpperCase()}</span><h1>{category.name}<span class="accent-dot">.</span></h1><p>{category.description}</p></div>
+    {articles.length ? <div class="story-grid">{articles.map(article => <ArticleCard article={article}/>)}</div> : <div class="empty-state"><h3>New stories are on the way.</h3><p>Publish an article with category: "{category.name}" to have it appear here.</p></div>}
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,29 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import ArticleCard from "../components/ArticleCard.astro";
+const articles = (await getCollection("articles", ({data}) => !data.draft)).sort((a,b)=>b.data.publishedAt.valueOf()-a.data.publishedAt.valueOf());
+---
+<BaseLayout title="Story archive — Dikesh Acharya" description="Explore all stories and articles.">
+  <Header />
+  <main class="wrap category-page">
+    <div class="category-hero"><span class="section-kicker">THE ARCHIVE</span><h1>All stories<span class="accent-dot">.</span></h1><p>Browse the latest reporting, explainers and perspectives.</p></div>
+    <label class="search-box"><span>⌕</span><input id="story-search" type="search" placeholder="Search stories, topics and ideas..." /></label>
+    <div class="story-grid" id="story-grid">{articles.map(article => <div class="search-item" data-search={`${article.data.title} ${article.data.description} ${article.data.category} ${article.data.tags.join(" ")}`.toLowerCase()}><ArticleCard article={article}/></div>)}</div>
+    <p id="no-results" class="empty-state" hidden>No stories match that search yet.</p>
+  </main>
+  <Footer />
+  <script>
+    const input = document.querySelector<HTMLInputElement>("#story-search");
+    const items = [...document.querySelectorAll<HTMLElement>(".search-item")];
+    const empty = document.querySelector<HTMLElement>("#no-results");
+    input?.addEventListener("input", () => {
+      const term = input.value.trim().toLowerCase();
+      let visible = 0;
+      items.forEach(item => { const match = item.dataset.search?.includes(term) ?? false; item.hidden = !match; if (match) visible++; });
+      if (empty) empty.hidden = visible !== 0;
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,15 @@
+---
+import { categories } from "../lib";
+---
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="wordmark footer-brand" href="/"><span class="mark">DA</span><span>DIKESH <b>ACHARYA</b></span></a>
+      <p class="footer-about">A clear view of what’s happening now. Independent stories, useful context and ideas worth your time.</p>
+    </div>
+    <div><h4>EXPLORE</h4>{categories.slice(0,5).map(c => <a href={`/category/${c.slug}/`}>{c.name}</a>)}</div>
+    <div><h4>INFORMATION</h4><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/editorial-policy/">Editorial policy</a><a href="/affiliate-disclosure/">Affiliate disclosure</a></div>
+    <div><h4>LEGAL</h4><a href="/privacy-policy/">Privacy policy</a><a href="/terms/">Terms</a></div>
+  </div>
+  <div class="wrap copyright"><span>© {new Date().getFullYear()} Dikesh Acharya. All rights reserved.</span><span>Curiosity, with context.</span></div>
+</footer>

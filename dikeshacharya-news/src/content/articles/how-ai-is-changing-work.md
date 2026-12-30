@@ -2,6 +2,7 @@
 title: "How Artificial Intelligence Is Changing the Way We Work"
 description: "Discover how artificial intelligence is transforming everyday work, improving productivity, supporting businesses and changing the future of jobs."
 category: "Technology"
+publishedAt: 2026-12-30
 author: "Dikesh Acharya"
 ---
 

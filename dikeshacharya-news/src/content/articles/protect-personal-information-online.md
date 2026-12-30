@@ -2,6 +2,7 @@
 title: "7 Simple Ways to Protect Your Personal Information Online"
 description: "Learn seven practical cybersecurity habits that can help protect your accounts, personal information and digital identity."
 category: "Technology"
+publishedAt: 2026-12-30
 author: "Dikesh Acharya"
 ---
 
